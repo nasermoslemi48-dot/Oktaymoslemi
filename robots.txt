@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nasermoslemi48-dot.github.io/Oktaymoslemi/Sitemap.xml
+Sitemap: https://nasermoslemi48-dot.github.io/Oktaymoslemi/sitemap.xml
