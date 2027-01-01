@@ -200,7 +200,18 @@ h1 {
 .profile h2 {
   margin:5px 0 0;
 }
+@media (max-width: 768px) {
+  .profile {
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+    padding: 18px;
+  }
 
+  .profile img {
+    height: 240px;
+  }
+}
 section {
   padding:76px 0;
 }
@@ -338,9 +349,9 @@ footer {
   }
 
   .navlink {
-    display:none;
-  }
-
+  display:inline-block;
+  font-size:12px;
+}
   .hero {
     padding:60px 0;
   }
