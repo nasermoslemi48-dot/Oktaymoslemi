@@ -3,8 +3,7 @@
 <html lang="tr" dir="ltr">
 <head>
 <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <meta name="google-site-verification" content="h-4ascE3qdwlFEtzefgwWtjr5XJPG96CwnVqCd36Fq8">
 <meta name="google-site-verification" content="sj4wlvwsiWTePX8Ud_2ixrdFvNcyp2C09j9yx0gVML0">
@@ -35,6 +34,7 @@ html {
 
 body {
   margin:0;
+  min-height:100vh;
   color:var(--ink);
   font-family:Tahoma,Arial,sans-serif;
   line-height:1.7;
@@ -57,6 +57,8 @@ a {
   width:min(1100px,calc(100% - 40px));
   margin:auto;
 }
+
+/* HEADER */
 
 header {
   min-height:78px;
@@ -105,6 +107,8 @@ nav a:hover {
   color:var(--ink);
 }
 
+/* HERO */
+
 .hero {
   padding:90px 0 78px;
   background:transparent;
@@ -116,12 +120,7 @@ nav a:hover {
   gap:55px;
   align-items:center;
 }
-@media (max-width: 768px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 25px;
-    text-align: center;
-  }
+
 .kicker {
   color:#9a743c;
   text-transform:uppercase;
@@ -173,6 +172,8 @@ h1 {
   transform:translateY(-2px);
 }
 
+/* PROFILE */
+
 .profile {
   background:rgba(23,36,58,.96);
   color:white;
@@ -200,18 +201,9 @@ h1 {
 .profile h2 {
   margin:5px 0 0;
 }
-@media (max-width: 768px) {
-  .profile {
-    width: 100%;
-    max-width: 380px;
-    margin: 0 auto;
-    padding: 18px;
-  }
 
-  .profile img {
-    height: 240px;
-  }
-}
+/* SECTIONS */
+
 section {
   padding:76px 0;
 }
@@ -229,6 +221,8 @@ h2 {
 .muted {
   color:var(--muted);
 }
+
+/* SERVICE CARDS */
 
 .cards {
   display:grid;
@@ -254,6 +248,8 @@ h2 {
   margin:8px 0;
 }
 
+/* ABOUT */
+
 .about {
   background:rgba(255,255,255,.84);
   backdrop-filter:blur(5px);
@@ -271,6 +267,8 @@ h2 {
   padding:8px 0 8px 20px;
   color:var(--muted);
 }
+
+/* CONTACT */
 
 .contact {
   background:rgba(23,36,58,.97);
@@ -299,12 +297,16 @@ h2 {
   background:#d9bd8d;
 }
 
+/* FOOTER */
+
 footer {
   padding:24px 0;
   color:var(--muted);
   font-size:13px;
   background:rgba(255,255,255,.85);
 }
+
+/* WHATSAPP */
 
 .whatsapp-float {
   position:fixed;
@@ -318,6 +320,8 @@ footer {
   font-weight:bold;
   box-shadow:0 4px 12px rgba(0,0,0,.25);
 }
+
+/* PERSIAN / RTL */
 
 [dir=rtl] body,
 [dir=rtl] .card,
@@ -335,25 +339,41 @@ footer {
   direction:rtl;
 }
 
+/* TABLET AND MOBILE */
+
 @media(max-width:760px) {
+
   header {
-    padding:16px 0;
+    padding:14px 0;
   }
 
-  .wrap {
-    width:min(100% - 30px,1100px);
-  }
-
-  nav {
+  .header-inner {
+    flex-wrap:wrap;
     gap:12px;
   }
 
+  .wrap {
+    width:calc(100% - 30px);
+  }
+
+  nav {
+    gap:10px;
+    flex-wrap:wrap;
+    font-size:12px;
+  }
+
   .navlink {
-  display:inline-block;
-  font-size:12px;
-}
+    display:inline-block;
+    font-size:12px;
+  }
+
+  .lang {
+    padding:7px 11px;
+    font-size:12px;
+  }
+
   .hero {
-    padding:60px 0;
+    padding:55px 0;
   }
 
   .hero-grid,
@@ -362,23 +382,88 @@ footer {
     gap:28px;
   }
 
+  .hero-grid {
+    text-align:center;
+  }
+
+  .lead {
+    margin-left:auto;
+    margin-right:auto;
+    font-size:16px;
+  }
+
+  .actions {
+    justify-content:center;
+  }
+
+  .profile {
+    width:100%;
+    max-width:380px;
+    margin:0 auto;
+    padding:18px;
+  }
+
+  .profile img {
+    height:240px;
+  }
+
   .cards {
     grid-template-columns:1fr;
   }
 
-  .profile img {
-    height:260px;
+  section {
+    padding:55px 0;
   }
 
-  section {
-    padding:58px 0;
+  .section-head {
+    margin-bottom:24px;
   }
-body {
-  background-attachment:fixed;
-  background-size:cover;
-  background-position:center;
-  background-repeat:no-repeat;
+
+  .contact-panel {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  body {
+    background-attachment:scroll;
+    background-size:cover;
+    background-position:center top;
+    background-repeat:no-repeat;
+  }
+
+  .whatsapp-float {
+    right:14px;
+    bottom:14px;
+    padding:12px 16px;
+  }
 }
+
+/* SMALL PHONES */
+
+@media(max-width:380px) {
+
+  .brand {
+    font-size:16px;
+  }
+
+  nav {
+    gap:7px;
+  }
+
+  .navlink {
+    font-size:11px;
+  }
+
+  h1 {
+    font-size:34px;
+  }
+
+  .btn {
+    padding:11px 15px;
+    font-size:13px;
+  }
+}
+
 </style>
 </head>
 
@@ -386,24 +471,41 @@ body {
 
 <header>
   <div class="wrap header-inner">
-    <a class="brand" href="#">OKTAY <span>MOSLEMI</span></a>
+
+    <a class="brand" href="#">
+      OKTAY <span>MOSLEMI</span>
+    </a>
 
     <nav>
-      <a class="navlink" href="#services" data-tr="Hizmetler" data-fa="خدمات">Hizmetler</a>
-      <a class="navlink" href="#about" data-tr="Hakkımda" data-fa="درباره من">Hakkımda</a>
-      <a class="navlink" href="#contact" data-tr="İletişim" data-fa="تماس">İletişim</a>
-      <button class="lang" id="langBtn" type="button">فارسی</button>
+      <a class="navlink" href="#services"
+         data-tr="Hizmetler" data-fa="خدمات">Hizmetler</a>
+
+      <a class="navlink" href="#about"
+         data-tr="Hakkımda" data-fa="درباره من">Hakkımda</a>
+
+      <a class="navlink" href="#contact"
+         data-tr="İletişim" data-fa="تماس">İletişim</a>
+
+      <button class="lang" id="langBtn" type="button">
+        فارسی
+      </button>
     </nav>
+
   </div>
 </header>
 
 <main>
 
+<!-- HERO -->
+
 <section class="hero">
   <div class="wrap hero-grid">
 
     <div>
-      <div class="kicker" data-tr="Türkçe • Farsça" data-fa="ترکی استانبولی • فارسی">
+
+      <div class="kicker"
+           data-tr="Türkçe • Farsça"
+           data-fa="ترکی استانبولی • فارسی">
         Türkçe • Farsça
       </div>
 
@@ -419,33 +521,54 @@ body {
       </p>
 
       <div class="actions">
-        <a class="btn primary" href="tel:+989019978465"
-           data-tr="Hemen ara" data-fa="تماس مستقیم">Hemen ara</a>
 
-        <a class="btn secondary" href="https://wa.me/989019978465"
-           target="_blank" rel="noopener"
-           data-tr="WhatsApp'tan yaz" data-fa="پیام در واتساپ">
+        <a class="btn primary"
+           href="tel:+989019978465"
+           data-tr="Hemen ara"
+           data-fa="تماس مستقیم">
+          Hemen ara
+        </a>
+
+        <a class="btn secondary"
+           href="https://wa.me/989019978465"
+           target="_blank"
+           rel="noopener"
+           data-tr="WhatsApp'tan yaz"
+           data-fa="پیام در واتساپ">
           WhatsApp'tan yaz
         </a>
+
       </div>
+
     </div>
 
     <aside class="profile">
-      <img src="flags-turkey-iran.png" alt="Türkiye ve İran bayrakları">
+
+      <img src="flags-turkey-iran.png"
+           alt="Türkiye ve İran bayrakları">
+
       <div>
         <small>TÜRKÇE – FARSÇA</small>
         <h2>Oktay Moslemi</h2>
       </div>
+
     </aside>
 
   </div>
 </section>
 
+<!-- SERVICES -->
+
 <section id="services">
   <div class="wrap">
 
     <div class="section-head">
-      <div class="kicker" data-tr="Hizmetler" data-fa="خدمات">Hizmetler</div>
+
+      <div class="kicker"
+           data-tr="Hizmetler"
+           data-fa="خدمات">
+        Hizmetler
+      </div>
 
       <h2 data-tr="Dil desteği, ihtiyacınıza göre."
           data-fa="خدمات زبانی متناسب با نیاز شما.">
@@ -457,14 +580,19 @@ body {
          data-fa="برای نیازهای ارتباطی و ترجمه از ترکی به فارسی و از فارسی به ترکی در کنار شما هستم.">
         Türkçe–Farsça ve Farsça–Türkçe iletişim ihtiyaçlarınız için destek.
       </p>
+
     </div>
 
     <div class="cards">
 
       <article class="card">
         <div class="num">01</div>
-        <h3 data-tr="Karşılıklı çeviri" data-fa="ترجمه دوطرفه">Karşılıklı çeviri</h3>
-        <p class="muted" data-tr="Türkçe'den Farsça'ya ve Farsça'dan Türkçe'ye yazılı çeviri desteği."
+        <h3 data-tr="Karşılıklı çeviri"
+            data-fa="ترجمه دوطرفه">
+          Karşılıklı çeviri
+        </h3>
+        <p class="muted"
+           data-tr="Türkçe'den Farsça'ya ve Farsça'dan Türkçe'ye yazılı çeviri desteği."
            data-fa="ترجمه متون از ترکی استانبولی به فارسی و از فارسی به ترکی استانبولی.">
           Türkçe'den Farsça'ya ve Farsça'dan Türkçe'ye yazılı çeviri desteği.
         </p>
@@ -472,8 +600,12 @@ body {
 
       <article class="card">
         <div class="num">02</div>
-        <h3 data-tr="Sözlü tercümanlık" data-fa="ترجمه شفاهی">Sözlü tercümanlık</h3>
-        <p class="muted" data-tr="Görüşme ve iletişim süreçlerinde Türkçe–Farsça tercümanlık desteği."
+        <h3 data-tr="Sözlü tercümanlık"
+            data-fa="ترجمه شفاهی">
+          Sözlü tercümanlık
+        </h3>
+        <p class="muted"
+           data-tr="Görüşme ve iletişim süreçlerinde Türkçe–Farsça tercümanlık desteği."
            data-fa="همراهی در جلسات، ملاقات‌ها و ارتباطات دوزبانه.">
           Görüşme ve iletişim süreçlerinde Türkçe–Farsça tercümanlık desteği.
         </p>
@@ -481,8 +613,12 @@ body {
 
       <article class="card">
         <div class="num">03</div>
-        <h3 data-tr="Turizm tercümanlığı" data-fa="مترجم گردشگری و توریسم">Turizm tercümanlığı</h3>
-        <p class="muted" data-tr="Türkiye'yi ziyaret eden Farsça konuşan turistlere otel, alışveriş ve seyahat süreçlerinde dil desteği."
+        <h3 data-tr="Turizm tercümanlığı"
+            data-fa="مترجم گردشگری و توریسم">
+          Turizm tercümanlığı
+        </h3>
+        <p class="muted"
+           data-tr="Türkiye'yi ziyaret eden Farsça konuşan turistlere otel, alışveriş ve seyahat süreçlerinde dil desteği."
            data-fa="ارائه خدمات ترجمه و همراهی زبانی برای گردشگران فارسی‌زبان در هتل‌ها، مراکز خرید و سفر در ترکیه.">
           Türkiye'yi ziyaret eden Farsça konuşan turistlere dil desteği.
         </p>
@@ -490,8 +626,12 @@ body {
 
       <article class="card">
         <div class="num">04</div>
-        <h3 data-tr="Sağlık alanında tercümanlık" data-fa="ترجمه در حوزه پزشکی">Sağlık alanında tercümanlık</h3>
-        <p class="muted" data-tr="Hastaneler, klinikler ve sağlık görüşmelerinde Türkçe–Farsça iletişim desteği."
+        <h3 data-tr="Sağlık alanında tercümanlık"
+            data-fa="ترجمه در حوزه پزشکی">
+          Sağlık alanında tercümanlık
+        </h3>
+        <p class="muted"
+           data-tr="Hastaneler, klinikler ve sağlık görüşmelerinde Türkçe–Farsça iletişim desteği."
            data-fa="همراهی زبانی در بیمارستان‌ها، کلینیک‌ها و ارتباطات پزشکی.">
           Hastaneler, klinikler ve sağlık görüşmelerinde iletişim desteği.
         </p>
@@ -499,8 +639,12 @@ body {
 
       <article class="card">
         <div class="num">05</div>
-        <h3 data-tr="Belge ve evrak çevirisi" data-fa="ترجمه اسناد و مدارک">Belge ve evrak çevirisi</h3>
-        <p class="muted" data-tr="Resmî ve kişisel belgelerin Türkçe–Farsça çevirisi."
+        <h3 data-tr="Belge ve evrak çevirisi"
+            data-fa="ترجمه اسناد و مدارک">
+          Belge ve evrak çevirisi
+        </h3>
+        <p class="muted"
+           data-tr="Resmî ve kişisel belgelerin Türkçe–Farsça çevirisi."
            data-fa="ترجمه اسناد رسمی و شخصی از ترکی به فارسی و از فارسی به ترکی.">
           Resmî ve kişisel belgelerin çevirisi.
         </p>
@@ -508,8 +652,12 @@ body {
 
       <article class="card">
         <div class="num">06</div>
-        <h3 data-tr="İş ve ticari görüşmeler" data-fa="ترجمه جلسات تجاری و کاری">İş ve ticari görüşmeler</h3>
-        <p class="muted" data-tr="İş toplantıları, ticari görüşmeler ve kurumsal iletişimde tercümanlık desteği."
+        <h3 data-tr="İş ve ticari görüşmeler"
+            data-fa="ترجمه جلسات تجاری و کاری">
+          İş ve ticari görüşmeler
+        </h3>
+        <p class="muted"
+           data-tr="İş toplantıları, ticari görüşmeler ve kurumsal iletişimde tercümanlık desteği."
            data-fa="ارائه خدمات ترجمه در جلسات کاری، مذاکرات تجاری و ارتباطات سازمانی.">
           İş toplantıları ve ticari görüşmelerde tercümanlık desteği.
         </p>
@@ -519,39 +667,80 @@ body {
   </div>
 </section>
 
+<!-- ABOUT -->
+
 <section class="about" id="about">
   <div class="wrap about-grid">
 
     <div>
-      <div class="kicker" data-tr="Hakkımda" data-fa="درباره من">Hakkımda</div>
-      <h2 data-tr="Oktay Moslemi" data-fa="اوکتای مسلمی">Oktay Moslemi</h2>
+
+      <div class="kicker"
+           data-tr="Hakkımda"
+           data-fa="درباره من">
+        Hakkımda
+      </div>
+
+      <h2 data-tr="Oktay Moslemi"
+          data-fa="اوکتای مسلمی">
+        Oktay Moslemi
+      </h2>
+
       <p class="muted"
          data-tr="Türkçe – Farsça Tercüman"
          data-fa="مترجم زبان ترکی استانبولی و فارسی">
         Türkçe – Farsça Tercüman
       </p>
+
     </div>
 
     <div>
-      <p data-tr="Türkçe ve Farsça dilleri arasında yazılı ve sözlü çeviri hizmetleri sunuyorum. Özel şirketlerde ve sağlık kurumlarında edindiğim deneyimle profesyonel iletişim desteği sağlıyorum."
-         data-fa="در زمینه ترجمه کتبی و شفاهی میان زبان‌های ترکی استانبولی و فارسی فعالیت می‌کنم. با تکیه بر تجربه همکاری با شرکت‌های خصوصی و مراکز درمانی، خدمات ارتباطی و ترجمه ارائه می‌دهم.">
+
+      <p
+        data-tr="Türkçe ve Farsça dilleri arasında yazılı ve sözlü çeviri hizmetleri sunuyorum. Özel şirketlerde ve sağlık kurumlarında edindiğim deneyimle profesyonel iletişim desteği sağlıyorum."
+        data-fa="در زمینه ترجمه کتبی و شفاهی میان زبان‌های ترکی استانبولی و فارسی فعالیت می‌کنم. با تکیه بر تجربه همکاری با شرکت‌های خصوصی و مراکز درمانی، خدمات ارتباطی و ترجمه ارائه می‌دهم.">
         Türkçe ve Farsça dilleri arasında yazılı ve sözlü çeviri hizmetleri sunuyorum.
       </p>
 
-      <h3 data-tr="Uzmanlık Alanlarım" data-fa="زمینه‌های تخصصی من">Uzmanlık Alanlarım</h3>
+      <h3 data-tr="Uzmanlık Alanlarım"
+          data-fa="زمینه‌های تخصصی من">
+        Uzmanlık Alanlarım
+      </h3>
 
       <ul>
-        <li data-tr="Turizm ve turistlere tercümanlık" data-fa="ترجمه و همراهی گردشگران فارسی‌زبان در ترکیه">Turizm ve turistlere tercümanlık</li>
-        <li data-tr="Hastane ve sağlık kurumlarında tercümanlık" data-fa="ترجمه و همراهی زبانی در بیمارستان‌ها و مراکز درمانی">Hastane ve sağlık kurumlarında tercümanlık</li>
-        <li data-tr="Tıbbi terminoloji bilgisi" data-fa="آشنایی با اصطلاحات تخصصی پزشکی">Tıbbi terminoloji bilgisi</li>
-        <li data-tr="Ticari ve kurumsal görüşmelerde tercümanlık" data-fa="ترجمه جلسات تجاری و سازمانی">Ticari ve kurumsal görüşmelerde tercümanlık</li>
-        <li data-tr="Türkçe ve Farsça yazılı belge çevirisi" data-fa="ترجمه کتبی اسناد و مدارک ترکی و فارسی">Türkçe ve Farsça yazılı belge çevirisi</li>
+        <li data-tr="Turizm ve turistlere tercümanlık"
+            data-fa="ترجمه و همراهی گردشگران فارسی‌زبان در ترکیه">
+          Turizm ve turistlere tercümanlık
+        </li>
+
+        <li data-tr="Hastane ve sağlık kurumlarında tercümanlık"
+            data-fa="ترجمه و همراهی زبانی در بیمارستان‌ها و مراکز درمانی">
+          Hastane ve sağlık kurumlarında tercümanlık
+        </li>
+
+        <li data-tr="Tıbbi terminoloji bilgisi"
+            data-fa="آشنایی با اصطلاحات تخصصی پزشکی">
+          Tıbbi terminoloji bilgisi
+        </li>
+
+        <li data-tr="Ticari ve kurumsal görüşmelerde tercümanlık"
+            data-fa="ترجمه جلسات تجاری و سازمانی">
+          Ticari ve kurumsal görüşmelerde tercümanlık
+        </li>
+
+        <li data-tr="Türkçe ve Farsça yazılı belge çevirisi"
+            data-fa="ترجمه کتبی اسناد و مدارک ترکی و فارسی">
+          Türkçe ve Farsça yazılı belge çevirisi
+        </li>
       </ul>
 
-      <h3 data-tr="Eğitim ve Belge" data-fa="تحصیلات و مدارک">Eğitim ve Belge</h3>
+      <h3 data-tr="Eğitim ve Belge"
+          data-fa="تحصیلات و مدارک">
+        Eğitim ve Belge
+      </h3>
 
-      <p data-tr="Psikoloji alanında lisans mezunuyum. İran'da alınmış tercümanlık belgesine sahibim."
-         data-fa="دارای مدرک کارشناسی روان‌شناسی هستم و گواهی مترجمی خود را در ایران دریافت کرده‌ام.">
+      <p
+        data-tr="Psikoloji alanında lisans mezunuyum. İran'da alınmış tercümanlık belgesine sahibim."
+        data-fa="دارای مدرک کارشناسی روان‌شناسی هستم و گواهی مترجمی خود را در ایران دریافت کرده‌ام.">
         Psikoloji alanında lisans mezunuyum.
       </p>
 
@@ -560,31 +749,51 @@ body {
          data-fa="هدف من ایجاد ارتباطی دقیق، روشن و قابل اعتماد میان افراد و سازمان‌های فارسی‌زبان و ترک‌زبان است.">
         Amacım, Türkçe ve Farsça konuşan kişiler arasında güvenilir iletişim sağlamaktır.
       </p>
-    </div>
 
+    </div>
   </div>
 </section>
+
+<!-- CONTACT -->
 
 <section class="contact" id="contact">
   <div class="wrap contact-panel">
 
     <div>
-      <div class="kicker" data-tr="İletişim" data-fa="تماس با من">İletişim</div>
-      <h2 data-tr="İhtiyacınızı konuşalım." data-fa="درباره نیازتان صحبت کنیم.">
+
+      <div class="kicker"
+           data-tr="İletişim"
+           data-fa="تماس با من">
+        İletişim
+      </div>
+
+      <h2 data-tr="İhtiyacınızı konuşalım."
+          data-fa="درباره نیازتان صحبت کنیم.">
         İhtiyacınızı konuşalım.
       </h2>
+
       <p class="muted">+98 901 997 8465</p>
+
     </div>
 
     <div class="actions">
-      <a class="btn" href="tel:+989019978465"
-         data-tr="Telefonla ara" data-fa="تماس تلفنی">Telefonla ara</a>
 
-      <a class="btn" href="https://wa.me/989019978465"
-         target="_blank" rel="noopener"
-         data-tr="WhatsApp ile iletişim" data-fa="ارتباط از طریق واتساپ">
+      <a class="btn"
+         href="tel:+989019978465"
+         data-tr="Telefonla ara"
+         data-fa="تماس تلفنی">
+        Telefonla ara
+      </a>
+
+      <a class="btn"
+         href="https://wa.me/989019978465"
+         target="_blank"
+         rel="noopener"
+         data-tr="WhatsApp ile iletişim"
+         data-fa="ارتباط از طریق واتساپ">
         WhatsApp ile iletişim
       </a>
+
     </div>
 
   </div>
@@ -592,45 +801,53 @@ body {
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
   <div class="wrap">
     © <span id="year"></span> Oktay Moslemi.
-    <span data-tr="Tüm hakları saklıdır." data-fa="تمامی حقوق محفوظ است.">
+
+    <span data-tr="Tüm hakları saklıdır."
+          data-fa="تمامی حقوق محفوظ است.">
       Tüm hakları saklıdır.
     </span>
   </div>
 </footer>
 
+<!-- WHATSAPP BUTTON -->
+
 <a class="whatsapp-float"
    href="https://wa.me/989019978465"
-   target="_blank" rel="noopener"
+   target="_blank"
+   rel="noopener"
    aria-label="WhatsApp">
   WhatsApp
 </a>
 
 <script>
-let lang='tr';
+let lang = 'tr';
 
-const btn=document.getElementById('langBtn');
+const btn = document.getElementById('langBtn');
 
 function setLang(next) {
-  lang=next;
+  lang = next;
 
-  document.documentElement.lang=lang;
-  document.documentElement.dir=lang==='fa'?'rtl':'ltr';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
 
-  document.querySelectorAll('[data-tr]').forEach(el=>{
-    el.innerHTML=el.dataset[lang];
+  document.querySelectorAll('[data-tr][data-fa]').forEach(el => {
+    el.innerHTML = el.dataset[lang];
   });
 
-  btn.textContent=lang==='tr'?'فارسی':'Türkçe';
+  btn.textContent = lang === 'tr' ? 'فارسی' : 'Türkçe';
 }
 
-btn.addEventListener('click',()=>{
-  setLang(lang==='tr'?'fa':'tr');
+btn.addEventListener('click', () => {
+  setLang(lang === 'tr' ? 'fa' : 'tr');
 });
 
-document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('year').textContent =
+  new Date().getFullYear();
 </script>
 
 </body>
