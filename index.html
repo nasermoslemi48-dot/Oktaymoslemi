@@ -3,6 +3,7 @@
 <html lang="tr" dir="ltr">
 <head>
 <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <meta name="google-site-verification" content="h-4ascE3qdwlFEtzefgwWtjr5XJPG96CwnVqCd36Fq8">
@@ -115,7 +116,12 @@ nav a:hover {
   gap:55px;
   align-items:center;
 }
-
+@media (max-width: 768px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    text-align: center;
+  }
 .kicker {
   color:#9a743c;
   text-transform:uppercase;
